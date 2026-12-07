@@ -6,9 +6,21 @@ All notable changes to this project will be documented in this file.
 
 No unreleased changes.
 
+## v3.5.0 - 2026-12-07T16:52:30+00:00
+
+- chore(release): 3.5.0 (0cd6910)
+- Merge pull request #225 from hayesmaker/feat/cli-banner (9d228e6)
+- Merge pull request #224 from hayesmaker/feat/frame-stats (019cb70)
+- feat(cli): add two blank rows under the cursor on the banner screen (f0a5e6d)
+- feat(cli): show the c64-ready version and a C64 boot-screen banner (54048a8)
+- feat(player): add FPS / frame-time overlay with recent-frames graph (0a1d685)
+- Merge pull request #223 from hayesmaker/chore/wilf-1.2.0 (48c8e4a)
+- chore; added wilf update (1b408e4)
+- Merge pull request #222 from hayesmaker/chore/3.4.0-release (5b822e6)
+
 ## v3.4.0 - 2026-11-23T11:34:19+00:00
 
-- chore(release): 3.4.0 (6093702)
+- chore(release): 3.4.0 (bff93bb)
 - Merge pull request #221 from hayesmaker/feat/restore-key (133e2eb)
 - test(restore): cover RESTORE NMI pulse, wasm export patch and --no-host-auth (7277706)
 - feat(headless): add --no-host-auth for local dev runs (6c8ce2d)
