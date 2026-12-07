@@ -109,6 +109,8 @@ export function banner({
     'READY.',
     subtitle ? subtitle.toUpperCase().slice(0, SCREEN_WIDTH) : '',
     '█',
+    '',
+    '',
   ];
 
   const reset = '\x1b[0m';
