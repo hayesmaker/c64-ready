@@ -427,12 +427,15 @@ npm install -g c64-ready
 c64-ready
 ```
 
-Open the URL printed to the terminal in any modern browser:
+Open the URL printed to the terminal in any modern browser. In a colour terminal the
+version is shown on a little C64 boot screen; without colour (piped output, CI, `NO_COLOR`)
+it is a single line:
 
 ```
-  C64 Ready player is running.
+c64-ready v3.4.0 - browser player running
 
-  ➜  Local:   http://localhost:5173/c64-ready/
+  ➜  Local:    http://localhost:5173/c64-ready/
+  ➜  Network:  use --host to expose
 ```
 
 #### Play your own build
@@ -445,8 +448,9 @@ npx c64-ready build/main.prg --open
 ```
 
 ```
-  Game:      /home/you/mygame/build/main.prg  (reload the page after rebuilding)
-  ➜  Local:   http://localhost:5173/c64-ready/?game=/c64-ready/local/main.prg
+  ➜  Local:    http://localhost:5173/c64-ready/?game=/c64-ready/local/main.prg
+  ➜  Network:  use --host to expose
+  ➜  Game:     /home/you/mygame/build/main.prg (reload the page after rebuilding)
 ```
 
 The file is read from disk on every page load, so the dev loop is: rebuild, then refresh
@@ -461,6 +465,7 @@ Z or left Ctrl fires, and gamepads work too.
 | `--open`     | off       | Open the player in your default browser                           |
 | `--port <n>` | `5173`    | HTTP port to listen on (`0` picks any free port)                  |
 | `--host`     | localhost | Bind to `0.0.0.0` so the player is reachable on the local network |
+| `--version`  |           | Print the c64-ready version (`c64-headless`, `c64-agent` and `c64-admin` accept it too) |
 | `--help`     |           | Print usage                                                       |
 
 ```zsh
