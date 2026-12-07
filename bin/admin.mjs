@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 
 import WebSocket from 'ws';
+import { VERSION, wantsVersion } from '../src/headless/cli-style.mjs';
 
 function printHelp() {
   console.log(`
-c64-admin - admin commands for c64-headless input server
+c64-admin v${VERSION} - admin commands for c64-headless input server
 
 Usage:
   c64-admin [global options] <command> [command options]
@@ -13,6 +14,7 @@ Global options:
   --ws-url <url>      Input WS URL (default: ws://127.0.0.1:9001)
   --token <token>     Admin token (or set C64_ADMIN_TOKEN)
   --json              Output JSON
+  --version           Print the c64-ready version
   --help              Show help
 
 Commands:
@@ -153,6 +155,10 @@ function callAdmin(wsUrl, payload, timeoutMs = 7000) {
 }
 
 async function main() {
+  if (wantsVersion(process.argv.slice(2))) {
+    console.log(VERSION);
+    process.exit(0);
+  }
   const parsed = parseArgs(process.argv.slice(2));
   if (parsed.help) {
     printHelp();
