@@ -6,9 +6,16 @@ All notable changes to this project will be documented in this file.
 
 No unreleased changes.
 
+## v3.5.1 - 2026-12-08T01:23:15+00:00
+
+- chore(release): 3.5.1 (998b68f)
+- Merge pull request #227 from hayesmaker/fix/prepack-build (f551104)
+- fix(package): rebuild dist before pack/publish via prepack (c6ab356)
+- Merge pull request #226 from hayesmaker/chore/release-3.5.0 (8ce2431)
+
 ## v3.5.0 - 2026-12-07T16:52:30+00:00
 
-- chore(release): 3.5.0 (0cd6910)
+- chore(release): 3.5.0 (2fa5d04)
 - Merge pull request #225 from hayesmaker/feat/cli-banner (9d228e6)
 - Merge pull request #224 from hayesmaker/feat/frame-stats (019cb70)
 - feat(cli): add two blank rows under the cursor on the banner screen (f0a5e6d)
