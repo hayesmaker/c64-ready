@@ -26,6 +26,7 @@
     "api:build": "node -e \"require('node:fs').rmSync('dist-ts',{recursive:true,force:true})\" && npx tsc -p tsconfig.build.json && node tools/fix-esm-imports.mjs",
     "headless:build": "npx tsc -p tsconfig.build.json",
     "package:build": "npm run build",
+    "prepack": "npm run build",
     "headless:start": "node bin/headless.mjs",
     "release": "./tools/release.sh",
     "preview": "vite preview",
