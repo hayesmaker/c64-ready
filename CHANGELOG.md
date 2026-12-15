@@ -6,9 +6,18 @@ All notable changes to this project will be documented in this file.
 
 No unreleased changes.
 
+## v4.0.0 - 2026-12-15T18:21:10+00:00
+
+- chore(release): 4.0.0 (a4b1c38)
+- chore(license): relicense from MIT to GPL-3.0-or-later (a872b27)
+- Merge remote-tracking branch 'origin/master' into chore/wasm-disasm-plan (f35d110)
+- Merge pull request #228 from hayesmaker/chore/3.5.1-fix-prepack (8099e33)
+- docs(disasm): record provenance findings B1-B3 (f321693)
+- docs(disasm): plan the c64.wasm disassembly and provenance investigation (bf3ccab)
+
 ## v3.5.1 - 2026-12-08T01:23:15+00:00
 
-- chore(release): 3.5.1 (998b68f)
+- chore(release): 3.5.1 (e51050f)
 - Merge pull request #227 from hayesmaker/fix/prepack-build (f551104)
 - fix(package): rebuild dist before pack/publish via prepack (c6ab356)
 - Merge pull request #226 from hayesmaker/chore/release-3.5.0 (8ce2431)
