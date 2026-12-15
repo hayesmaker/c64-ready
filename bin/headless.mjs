@@ -36,11 +36,18 @@
  *   c64-headless --wasm public/c64.wasm --game games/mygame.crt --record --output rtmp://localhost:1935/live/c64 --duration 3600
  */
 
+import { VERSION, banner, wantsVersion } from '../src/headless/cli-style.mjs';
+
 const argv = process.argv.slice(2);
+
+if (wantsVersion(argv)) {
+  console.log(VERSION);
+  process.exit(0);
+}
 
 if (argv.includes('--help') || argv.includes('-h')) {
   const help = `
-c64-headless — headless Commodore 64 emulator
+c64-headless v${VERSION} — headless Commodore 64 emulator
 
 Usage:
   c64-headless [options]
@@ -71,6 +78,7 @@ Options:
   --log-events         Log player joins/leaves, input events, emulator commands and
                        A/V drift warnings (non-verbose; safe for production)
   --host-timeout-ms <n> Host/P2 inactivity and empty-room Attract Mode delay in ms
+  --version            Print the c64-ready version
   --help               Show this help
 
 Prerequisites:
@@ -99,7 +107,10 @@ Examples:
   process.exit(0);
 }
 
-import { runHeadless } from '../src/headless/headless-cli.mjs';
+console.log(`\n${banner({ tool: 'c64-headless', name: 'C64 Ready', subtitle: 'headless emulator' })}\n`);
+
+// Imported after the banner so the emulator's start-up logs follow it
+const { runHeadless } = await import('../src/headless/headless-cli.mjs');
 
 const res = await runHeadless({ argv });
 

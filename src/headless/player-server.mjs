@@ -13,6 +13,7 @@ import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { basename, extname, join, resolve, normalize, sep } from 'node:path';
 import { spawn } from 'node:child_process';
+import { VERSION } from './cli-style.mjs';
 
 export const BASE_PATH = '/c64-ready/';
 export const LOCAL_GAME_PREFIX = `${BASE_PATH}local/`;
@@ -35,7 +36,7 @@ const MIME = {
 };
 
 export const HELP = `
-c64-ready — serve the C64 browser player
+c64-ready v${VERSION} — serve the C64 browser player
 
 Usage:
   c64-ready [game-file] [--port <n>] [--host] [--open] [--help]
@@ -48,6 +49,7 @@ Options:
   --port <n>   HTTP port  (default: 5173, 0 = any free port)
   --host       Bind to 0.0.0.0 so the player is reachable on your LAN
   --open       Open the player in your default browser
+  --version    Print the c64-ready version
   --help       Show this help
 
 Examples:
@@ -58,10 +60,11 @@ Examples:
 
 /** Parse CLI arguments. Throws on invalid input. */
 export function parseServeArgs(argv) {
-  const o = { help: false, port: 5173, host: false, open: false, file: null };
+  const o = { help: false, version: false, port: 5173, host: false, open: false, file: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--help' || a === '-h') o.help = true;
+    else if (a === '--version' || a === '-v') o.version = true;
     else if (a === '--host') o.host = true;
     else if (a === '--open') o.open = true;
     else if (a === '--port') {

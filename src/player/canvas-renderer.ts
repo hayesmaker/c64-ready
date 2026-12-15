@@ -1,5 +1,12 @@
 import type { FrameBuffer } from '../types';
 import type { C64Emulator } from '../emulator/c64-emulator';
+import FrameStats from './frame-stats';
+import type { FrameStatsSnapshot } from './frame-stats';
+
+export interface CanvasRendererOptions {
+  /** Show the FPS / frame-time overlay from the start (see setStatsVisible) */
+  showStats?: boolean;
+}
 
 const loaderCss = `
 .c64-loader {
@@ -49,12 +56,16 @@ export default class CanvasRenderer {
   private animationFrameId: number | null = null;
   private attachedEmulator: C64Emulator | null = null;
 
+  // Frame stats overlay (created when first shown)
+  private stats: FrameStats | null = null;
+  private framesDrawn = 0;
+
   // Loader elements (created lazily)
   private loaderEl: HTMLElement | null = null;
   private loaderLabel: HTMLElement | null = null;
   private loaderFill: HTMLElement | null = null;
 
-  constructor(canvasOrId: string | HTMLCanvasElement) {
+  constructor(canvasOrId: string | HTMLCanvasElement, options: CanvasRendererOptions = {}) {
     const canvas =
       typeof canvasOrId === 'string' ? document.getElementById(canvasOrId) : canvasOrId;
 
@@ -69,6 +80,32 @@ export default class CanvasRenderer {
 
     this.canvas = canvas;
     this.ctx = ctx;
+
+    if (options.showStats) this.setStatsVisible(true);
+  }
+
+  // ── Frame stats overlay ───────────────────────────────────────────────────
+
+  /**
+   * Show or hide an overlay with browser FPS, C64 frames per second, frame
+   * time, emulation work time and a graph of the most recent frames.
+   */
+  setStatsVisible(visible: boolean): void {
+    if (visible) {
+      this.stats ??= new FrameStats(this.canvas);
+      this.stats.show();
+    } else {
+      this.stats?.hide();
+    }
+  }
+
+  get statsVisible(): boolean {
+    return this.stats?.visible ?? false;
+  }
+
+  /** Latest averaged frame figures while the overlay is visible, otherwise null */
+  getFrameStats(): FrameStatsSnapshot | null {
+    return this.stats?.visible ? this.stats.getSnapshot() : null;
   }
 
   // ── Loading progress bar ──────────────────────────────────────────────────
@@ -154,6 +191,7 @@ export default class CanvasRenderer {
     const imageData = new ImageData(new Uint8ClampedArray(frame.data), frame.width, frame.height);
 
     this.ctx.putImageData(imageData, 0, 0);
+    this.framesDrawn++;
   }
 
   attachTo(emulator: C64Emulator): void {
@@ -165,12 +203,22 @@ export default class CanvasRenderer {
     };
 
     let lastTimestamp = 0;
+    this.stats?.reset();
 
     const runFrame = (timestamp: number) => {
       const dTime = lastTimestamp ? timestamp - lastTimestamp : 0;
       lastTimestamp = timestamp;
 
-      emulator.tick(dTime);
+      const stats = this.stats?.visible ? this.stats : null;
+      if (stats) {
+        const framesBefore = this.framesDrawn;
+        const start = performance.now();
+        emulator.tick(dTime);
+        const end = performance.now();
+        stats.record(dTime, end - start, this.framesDrawn - framesBefore, end);
+      } else {
+        emulator.tick(dTime);
+      }
       this.animationFrameId = requestAnimationFrame(runFrame);
     };
 

@@ -28,6 +28,7 @@ describe('player server: argument parsing', () => {
   it('defaults to port 5173 on localhost with no game', () => {
     expect(parseServeArgs([])).toEqual({
       help: false,
+      version: false,
       port: 5173,
       host: false,
       open: false,
@@ -37,7 +38,12 @@ describe('player server: argument parsing', () => {
 
   it('accepts a game file and flags in any order', () => {
     const o = parseServeArgs(['--open', prg, '--port', '0', '--host']);
-    expect(o).toEqual({ help: false, port: 0, host: true, open: true, file: prg });
+    expect(o).toEqual({ help: false, version: false, port: 0, host: true, open: true, file: prg });
+  });
+
+  it('accepts --version and -v', () => {
+    expect(parseServeArgs(['--version']).version).toBe(true);
+    expect(parseServeArgs(['-v']).version).toBe(true);
   });
 
   it('rejects missing files, unsupported types, bad ports and extra files', () => {

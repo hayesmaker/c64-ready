@@ -1,4 +1,6 @@
 export { default as CanvasRenderer } from './canvas-renderer';
+export type { CanvasRendererOptions } from './canvas-renderer';
+export type { FrameStatsSnapshot } from './frame-stats';
 export { C64Player } from './c64-player';
 export type { C64PlayerOptions, ProgressCallback } from './c64-player';
 export { AudioEngine } from './audio-engine';

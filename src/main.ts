@@ -17,9 +17,10 @@ import {
 } from './player/startup-params';
 
 const status = document.getElementById('status')!;
-const renderer = new CanvasRenderer('c64-screen');
-const base = import.meta.env.BASE_URL;
 const params = new URLSearchParams(window.location.search);
+// ?stats=1 shows the FPS / frame-time overlay
+const renderer = new CanvasRenderer('c64-screen', { showStats: params.get('stats') === '1' });
+const base = import.meta.env.BASE_URL;
 
 const gameUrl = resolveGameFromParam(params.get('game'), base, {
   disableDefault: shouldDisableDefaultGameForCheevos(params),

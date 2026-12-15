@@ -7,6 +7,12 @@
  * Run `c64-agent --help` for usage, or see docs/AGENT_CLI.md.
  */
 import { runAgent } from '../src/headless/agent-cli.mjs';
+import { VERSION, wantsVersion } from '../src/headless/cli-style.mjs';
+
+if (wantsVersion(process.argv.slice(2))) {
+  process.stdout.write(`${VERSION}\n`);
+  process.exit(0);
+}
 
 try {
   const { exitCode, output } = await runAgent();
