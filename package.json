@@ -13,7 +13,7 @@
     "llm",
     "agent"
   ],
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "version": "3.5.1",
   "type": "module",
   "engines": {
@@ -92,6 +92,7 @@
   },
   "files": [
     "LICENSE",
+    "NOTICE",
     "bin/",
     "src/",
     "dist/",

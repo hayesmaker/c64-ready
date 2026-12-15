@@ -71,8 +71,8 @@ minimal64 is a reduced public release of the same C code base (PROVENANCE.md F10
 - **Reverse engineering only where needed.** Full reverse engineering is left for the
   parts minimal64 doesn't have: the 1541, EasyFlash, GMod2, the debugger, snapshots and
   the mouse.
-- **License.** Annotations quoting minimal64 source are GPL-2.0 material. This package
-  should be GPL-2.0 (or at least mark those parts), not MIT.
+- **License.** Annotations quoting minimal64 source are GPL-2.0-or-later material. That fits
+  c64-ready's own licence, GPL-3.0-or-later (since 2026-12-15).
 
 ## Package layout
 

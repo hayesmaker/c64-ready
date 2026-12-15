@@ -146,6 +146,11 @@ This is not legal advice; it records what the evidence implies, for the maintain
   - long term, rebuild from GPL source (minimal64 plus what this disassembly recovers), so
     that c64-ready can ship a core with its full source
 
+**Decision (2026-12-15):** c64-ready moved from MIT to GPL-3.0-or-later, which can include
+the GPL-2.0-or-later core. [NOTICE](../../NOTICE) credits the core and its upstreams and
+points to minimal64 and lvllvl for its source. Rebuilding from source stays the long-term
+goal, for the parts with no public source.
+
 ## Impact on the disassembly ([PLAN.md](PLAN.md))
 
 - minimal64's source gives names, structs and commentary for most of the CPU, VIC, CIA, SID

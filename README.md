@@ -700,3 +700,14 @@ on every push to `master`. To publish manually:
 ```bash
 ./tools/publish_wiki.sh git@github.com:YOUR_USER/c64-ready.wiki.git
 ```
+
+## License
+
+c64-ready is free software under the [GNU General Public License](LICENSE),
+version 3 or (at your option) any later version. Versions up to 3.5.1 were
+MIT-licensed.
+
+Its emulator core, `public/c64.wasm`, is the C64 emulator from
+[lvllvl](https://lvllvl.com) by James. It is GPL-derived (VICE, reSID,
+SIDPLAY2, JSIDPlay2): see [NOTICE](NOTICE) for the credits and where its
+source is.

@@ -1,0 +1,45 @@
+c64-ready: notices
+==================
+
+c64-ready
+---------
+
+Copyright (c) 2026 hayesmaker.
+
+c64-ready is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version. It is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the LICENSE file
+for details.
+
+Versions up to and including 3.5.1 were published under the MIT licence.
+
+Source code: https://github.com/hayesmaker/c64-ready
+
+
+The emulator core (public/c64.wasm)
+-----------------------------------
+
+public/c64.wasm is the C64 emulator from lvllvl (https://lvllvl.com) by
+James (jaammees, also published as nopsta). c64-ready patches it only to
+export the NMI line (tools/patch-wasm-exports.mjs); no code is changed.
+
+The core is GPL-derived: its author's own public release of the same code
+base, minimal64 (https://github.com/nopsta/minimal64), is under the GNU
+General Public License, version 2 or (at your option) any later version,
+and is based on parts of:
+
+- VICE, copyright the VICE Project
+- reSID, copyright Dag Lem
+- SIDPLAY2 / libsidplay2, copyright Simon White
+- JSIDPlay2
+
+Source for the core: https://github.com/nopsta/minimal64 and
+https://github.com/jaammees/lvllvl. Parts of the core (the 1541 drive,
+EasyFlash, GMod2, the debugger, snapshots and the mouse) have no public
+source; see packages/c64-wasm-disasm/PROVENANCE.md.
+
+The core includes the C64's KERNAL, BASIC and character ROMs, which are
+copyright Commodore and its successors and are not covered by the GPL.
