@@ -62,6 +62,14 @@ if [[ "$BRANCH" == "HEAD" ]]; then
   exit 1
 fi
 
+# master only takes changes through pull requests, so a release commit made there
+# can't be pushed. Release from a branch, e.g. git switch -c chore/release-<version>.
+if [[ "$BRANCH" == "master" ]]; then
+  echo "Cannot release from master. Create a release branch first, e.g.:" >&2
+  echo "  git switch -c chore/release-<version>" >&2
+  exit 1
+fi
+
 if [[ "$DRY_RUN" -ne 1 ]]; then
   # Ensure working tree is clean
   if [[ -n "$(git status --porcelain)" ]]; then
