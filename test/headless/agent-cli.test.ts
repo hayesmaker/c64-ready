@@ -210,6 +210,52 @@ describe('agent CLI — end to end with the real WASM core', () => {
     expect(miss.exitCode).toBe(3);
   });
 
+  it('draws the --until-text match into the final screenshot without changing the report', async () => {
+    // 10 SYS2061: sei, wait for raster line 100, write "OK" to row 12, then jmp *.
+    // Row 12 has already been drawn by then, so the frame finished at the stop
+    // doesn't show the text yet.
+    const okPrg = path.join(dir, 'ok.prg');
+    await fs.writeFile(
+      okPrg,
+      Uint8Array.from([
+        0x01, 0x08, 0x0b, 0x08, 0x0a, 0x00, 0x9e, 0x32, 0x30, 0x36, 0x31, 0x00, 0x00, 0x00, 0x78,
+        0xad, 0x12, 0xd0, 0xc9, 100, 0xd0, 0xf9, 0xa9, 0x0f, 0x8d, 0xe0, 0x05, 0xa9, 0x0b, 0x8d,
+        0xe1, 0x05, 0x4c, 0x1f, 0x08,
+      ]),
+    );
+    // The 16×8 pixels of "OK": the text area starts at (32, 36) in the 384×272 frame.
+    const okCell = async (file: string) => {
+      const png = await fs.readFile(file);
+      const width = png.readUInt32BE(16);
+      const idat: Buffer[] = [];
+      for (let o = 8; o < png.length; ) {
+        const len = png.readUInt32BE(o);
+        if (png.toString('ascii', o + 4, o + 8) === 'IDAT')
+          idat.push(png.subarray(o + 8, o + 8 + len));
+        o += 12 + len;
+      }
+      const raw = inflateSync(Buffer.concat(idat));
+      const rows: Buffer[] = [];
+      for (let y = 36 + 12 * 8; y < 36 + 13 * 8; y++) {
+        const at = y * (width * 3 + 1) + 1;
+        rows.push(raw.subarray(at + 32 * 3, at + 48 * 3));
+      }
+      return Buffer.concat(rows);
+    };
+    const settled = path.join(dir, 'ok-settled.png');
+    const stopped = path.join(dir, 'ok-stopped.png');
+    await run([okPrg, '--frames', '50', '--screenshot', settled]);
+    const args = [okPrg, '--until-text', 'OK', '--frames', '50', '--dump', '0400:1000'];
+    const withShot = await run([...args, '--screenshot', stopped]);
+    const without = await run(args);
+
+    expect(withShot.report.stopReason).toBe('until-text');
+    expect(await okCell(stopped)).toEqual(await okCell(settled));
+    expect(withShot.report.screenshots).toEqual([stopped]);
+    // The extra frames are only for the picture: the report is the same as without it.
+    expect({ ...withShot.report, screenshots: [] }).toEqual({ ...without.report, screenshots: [] });
+  });
+
   it('keeps the core watermark out of screenshots, even on the first frame', async () => {
     // The core draws grey `lvllvl` text just right of centre for the first 40
     // c64_getPixelBuffer() reads; runAgent reads past that at start-up.
