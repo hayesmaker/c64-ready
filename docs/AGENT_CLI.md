@@ -78,6 +78,10 @@ c64-agent game.prg --frames 400 \
   c64-agent tests.prg --until-text "ALL TESTS PASSED" --frames 3000 || echo FAIL
   ```
 
+  A `--screenshot` taken with it shows the text: c64-agent runs two more frames so the
+  VIC-II draws it, after reading everything else in the report. The registers, dumps
+  and `--save-snapshot` still describe the moment the text appeared.
+
 ## Inspecting
 
 | Flag                        | Output                                                                  |

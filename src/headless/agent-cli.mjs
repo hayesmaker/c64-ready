@@ -25,6 +25,8 @@ export const FRAME_MS = 20; // one PAL frame
 const BOOT_MAX_FRAMES = 300;
 const DRIVE_BOOT_FRAMES = 100; // 2 s for the 1541 to boot after being enabled
 const DEFAULT_TAP_FRAMES = 3;
+// Frames to run after an --until-text stop before the final screenshot (see runAgent).
+const UNTIL_TEXT_SHOT_FRAMES = 2;
 // The core draws its `lvllvl` watermark into the frame for the first 40 calls to
 // c64_getPixelBuffer(), then stops for good. The browser player reads the buffer every
 // frame, so the watermark shows only for its first ~0.7 s. The agent reads it only for
@@ -748,7 +750,6 @@ export async function runAgent(options = {}) {
     );
 
   // ── report ──
-  if (o.screenshot) await saveShot(o.screenshot);
   if (o.saveSnapshot) {
     const ptr = x.c64_getSnapshot();
     const size = x.c64_getSnapshotSize();
@@ -775,6 +776,21 @@ export async function runAgent(options = {}) {
     snapshot: o.saveSnapshot ? path.resolve(o.saveSnapshot) : undefined,
     warnings,
   };
+
+  // The final screenshot comes last, after everything above has read the machine.
+  // c64_getPixelBuffer() holds the last frame the VIC-II finished, so when
+  // --until-text stops the run, the text is in screen RAM but not yet in that
+  // picture. Steps are 20 ms and don't line up with the VIC-II's frames, so it
+  // takes two: within the first a frame starts after the text appeared, and the
+  // second finishes it. Breakpoints are cleared so neither step stops part-way.
+  // The report above still describes the moment the run stopped.
+  if (o.screenshot) {
+    if (stopReason === 'until-text') {
+      x.breakpoints_pcClearAll();
+      for (let i = 0; i < UNTIL_TEXT_SHOT_FRAMES; i++) step();
+    }
+    await saveShot(o.screenshot);
+  }
 
   const exitCode = stopReason === 'until-text-timeout' ? 3 : 0;
   return { exitCode, report, output: o.json ? jsonReport(report) : textReport(report) };
