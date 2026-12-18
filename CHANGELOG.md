@@ -6,9 +6,18 @@ All notable changes to this project will be documented in this file.
 
 No unreleased changes.
 
+## v4.1.0 - 2026-12-18T09:56:31+00:00
+
+- chore(release): 4.1.0 (5c3d954)
+- Merge pull request #230 from hayesmaker/fix/node-22-and-until-text-shot (20b2537)
+- fix(agent): show the --until-text match in the final screenshot (ef9c6aa)
+- ci: test on Node 22 and keep every workflow's actions on Node 24 (ce0bb39)
+- chore: lower the minimum Node.js to 22 (83cce59)
+- Merge pull request #229 from hayesmaker/chore/wasm-disasm-plan (af69e66)
+
 ## v4.0.0 - 2026-12-15T18:21:10+00:00
 
-- chore(release): 4.0.0 (a4b1c38)
+- chore(release): 4.0.0 (fbf36f9)
 - chore(license): relicense from MIT to GPL-3.0-or-later (a872b27)
 - Merge remote-tracking branch 'origin/master' into chore/wasm-disasm-plan (f35d110)
 - Merge pull request #228 from hayesmaker/chore/3.5.1-fix-prepack (8099e33)
